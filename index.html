@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple PHP Calculator</title>
+</head>
+<body>
+    <h2>PHP Calculator</h2>
+
+    <?php
+    // Initialize variables
+    $num1 = $num2 = $operation = $result = "";
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $num1 = $_POST['num1'];
+        $num2 = $_POST['num2'];
+        $operation = $_POST['operation'];
+
+        // Check for numeric values
+        if (is_numeric($num1) && is_numeric($num2)) {
+            switch ($operation) {
+                case "add":
+                    $result = $num1 + $num2;
+                    break;
+                case "subtract":
+                    $result = $num1 - $num2;
+                    break;
+                case "multiply":
+                    $result = $num1 * $num2;
+                    break;
+                case "divide":
+                    if ($num2 != 0) {
+                        $result = $num1 / $num2;
+                    } else {
+                        $result = "Error: Cannot divide by zero";
+                    }
+                    break;
+                default:
+                    $result = "Invalid operation selected.";
+            }
+        } else {
+            $result = "Please enter valid numbers.";
+        }
+
+        echo "<h3>Result: $result</h3>";
+    }
+    ?>
+
+    <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+        <label>First Number:</label>
+        <input type="text" name="num1" value="<?php echo htmlspecialchars($num1); ?>"><br><br>
+
+        <label>Second Number:</label>
+        <input type="text" name="num2" value="<?php echo htmlspecialchars($num2); ?>"><br><br>
+
+        <label>Operation:</label>
+        <select name="operation">
+            <option value="add" <?php if ($operation == "add") echo "selected"; ?>>Add</option>
+            <option value="subtract" <?php if ($operation == "subtract") echo "selected"; ?>>Subtract</option>
+            <option value="multiply" <?php if ($operation == "multiply") echo "selected"; ?>>Multiply</option>
+            <option value="divide" <?php if ($operation == "divide") echo "selected"; ?>>Divide</option>
+        </select><br><br>
+
+        <input type="submit" value="Calculate">
+    </form>
+</body>
+</html>
